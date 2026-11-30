@@ -23,8 +23,10 @@ export class AuthService {
   ) {}
 
   async register(data: RegisterDto) {
+    const email = data.email.trim().toLowerCase();
+
     const existing = await this.userRepository.findOne({
-      where: { email: data.email },
+      where: { email },
     });
 
     if (existing) {
@@ -34,8 +36,8 @@ export class AuthService {
     const hashedPassword = await bcrypt.hash(data.password, 10);
 
     const user = await this.userRepository.save({
-      name: data.name,
-      email: data.email,
+      name: data.name.trim(),
+      email,
       password: hashedPassword,
     });
 
@@ -48,8 +50,10 @@ export class AuthService {
   }
 
   async login(data: LoginDto) {
+    const email = data.email.trim().toLowerCase();
+
     const user = await this.userRepository.findOne({
-      where: { email: data.email },
+      where: { email },
     });
 
     if (!user) {

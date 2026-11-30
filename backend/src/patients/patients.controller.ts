@@ -1,14 +1,24 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
 
-import { Controller, Get, Post, Put, Delete, Body, Param, ParseIntPipe } from '@nestjs/common';
 import { PatientsService } from './patients.service.js';
-import { Patient } from './patient.entity.js';
+import { CreatePatientDto } from './dto/create-patient.dto.js';
+import { UpdatePatientDto } from './dto/update-patient.dto.js';
 
 @Controller('patients')
 export class PatientsController {
   constructor(private service: PatientsService) {}
 
   @Post()
-  create(@Body() data: Partial<Patient>) {
+  create(@Body() data: CreatePatientDto) {
     return this.service.create(data);
   }
 
@@ -23,7 +33,10 @@ export class PatientsController {
   }
 
   @Put(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() data: Partial<Patient>) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: UpdatePatientDto,
+  ) {
     return this.service.update(id, data);
   }
 
